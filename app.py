@@ -217,21 +217,21 @@ elif page == "Upcoming Fixtures":
 
 import pandas as pd
 
-    if st.button("Refresh Fixtures"):
-        try:
-            fixture_url = "https://www.football-data.co.uk/fixtures.csv"
+if st.button("Refresh Fixtures"):
+    try:
+        fixture_url = "https://www.football-data.co.uk/fixtures.csv"
 
-            fixtures = pd.read_csv(fixture_url)
+        fixtures = pd.read_csv(fixture_url)
 
-            st.success("Fixtures loaded successfully!")
+        st.success("Fixtures loaded successfully!")
 
-            st.dataframe(
-                fixtures[["date", "home_team", "away_team"]],
-                use_container_width=True
-            )
+        st.dataframe(
+            fixtures[["date", "home_team", "away_team"]],
+            use_container_width=True
+        )
 
-        except Exception as e:
-            st.error(f"Could not load fixtures: {e}")
+    except Exception as e:
+        st.error(f"Could not load fixtures: {e}")
 
     st.header("Upcoming Fixtures")
 
