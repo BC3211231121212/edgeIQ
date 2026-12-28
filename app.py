@@ -225,10 +225,37 @@ if st.button("Refresh Fixtures"):
 
         st.success("Fixtures loaded successfully!")
 
-        st.dataframe(
-            fixtures[["date", "home_team", "away_team"]],
-            use_container_width=True
-        )
+       predictions = []
+
+for _, fixture in fixtures.iterrows():
+
+    home = fixture["home_team"]
+    away = fixture["away_team"]
+
+    if home in teams and away in teams:
+
+        eh, ea, probs = calculate_prediction(home, away)
+
+        predictions.append({
+            "Date": fixture["date"],
+            "Home Team": home,
+            "Away Team": away,
+            "Home Win (%)": round(probs[0] * 100, 1),
+            "Draw (%)": round(probs[1] * 100, 1),
+            "Away Win (%)": round(probs[2] * 100, 1)
+        })
+
+prediction_df = pd.DataFrame(predictions)
+
+if not prediction_df.empty:
+    st.dataframe(
+        prediction_df,
+        use_container_width=True
+    )
+else:
+    st.warning("No matching fixtures found.")
+
+        
 
     except Exception as e:
         st.error(f"Could not load fixtures: {e}")
