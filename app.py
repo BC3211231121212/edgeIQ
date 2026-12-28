@@ -215,7 +215,7 @@ elif page == "Match Analysis":
 elif page == "Upcoming Fixtures":
  st.header("Upcoming Premier League Fixtures")
 
-    import pandas as pd
+import pandas as pd
 
     if st.button("Refresh Fixtures"):
         try:
