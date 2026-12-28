@@ -222,6 +222,10 @@ elif page == "Upcoming Fixtures":
             fixture_url = "https://www.football-data.co.uk/fixtures.csv"
 
             fixtures = pd.read_csv(fixture_url)
+            fixtures.columns = fixtures.columns.str.strip()
+
+st.write("Fixture columns:", fixtures.columns.tolist())
+
 
             predictions = []
 
