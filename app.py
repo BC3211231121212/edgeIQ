@@ -213,7 +213,6 @@ elif page == "Match Analysis":
         )
 
 elif page == "Upcoming Fixtures":
-elif page == "Upcoming Fixtures":
 
     st.header("Upcoming Premier League Fixtures")
 
