@@ -213,103 +213,53 @@ elif page == "Match Analysis":
         )
 
 elif page == "Upcoming Fixtures":
- st.header("Upcoming Premier League Fixtures")
+elif page == "Upcoming Fixtures":
 
-import pandas as pd
+    st.header("Upcoming Premier League Fixtures")
 
-if st.button("Refresh Fixtures"):
-    try:
-        fixture_url = "https://www.football-data.co.uk/fixtures.csv"
+    if st.button("Refresh Fixtures"):
 
-        fixtures = pd.read_csv(fixture_url)
+        try:
+            fixture_url = "https://www.football-data.co.uk/fixtures.csv"
 
-        st.success("Fixtures loaded successfully!")
+            fixtures = pd.read_csv(fixture_url)
 
-predictions = []
-except
+            predictions = []
 
-for _, fixture in fixtures.iterrows():
+            for _, fixture in fixtures.iterrows():
 
-    home = fixture["home_team"]
-    away = fixture["away_team"]
+                home = fixture["home_team"]
+                away = fixture["away_team"]
 
-    if home in teams and away in teams:
+                if home in teams and away in teams:
 
-        eh, ea, probs = calculate_prediction(home, away)
+                    eh, ea, probs = calculate_prediction(home, away)
 
-        predictions.append({
-            "Date": fixture["date"],
-            "Home Team": home,
-            "Away Team": away,
-            "Home Win (%)": round(probs[0] * 100, 1),
-            "Draw (%)": round(probs[1] * 100, 1),
-            "Away Win (%)": round(probs[2] * 100, 1)
-        })
+                    predictions.append({
+                        "Date": fixture["date"],
+                        "Home Team": home,
+                        "Away Team": away,
+                        "Home Win (%)": round(probs[0] * 100, 1),
+                        "Draw (%)": round(probs[1] * 100, 1),
+                        "Away Win (%)": round(probs[2] * 100, 1)
+                    })
 
-prediction_df = pd.DataFrame(predictions)
+            prediction_df = pd.DataFrame(predictions)
 
-if not prediction_df.empty:
-    st.dataframe(
-        prediction_df,
-        use_container_width=True
-    )
-else:
-    st.warning("No matching fixtures found.")
+            if not prediction_df.empty:
+                st.dataframe(prediction_df, use_container_width=True)
+            else:
+                st.warning("No matching fixtures found.")
 
-        
-
-    except Exception as e:
-        st.error(f"Could not load fixtures: {e}")
-
-    st.header("Upcoming Fixtures")
-
-    st.write("Select two teams to analyse a potential fixture.")
-
-    home_team = st.selectbox(
-        "Home Team",
-        teams,
-        key="upcoming_home"
-    )
-
-    away_options = [t for t in teams if t != home_team]
-
-    away_team = st.selectbox(
-        "Away Team",
-        away_options,
-        key="upcoming_away"
-    )
-
-    if st.button("Analyse Fixture"):
-
-        eh, ea, probs = calculate_prediction(home_team, away_team)
-
-        c1, c2 = st.columns(2)
-
-        c1.metric(home_team + " expected goals", round(eh, 2))
-        c2.metric(away_team + " expected goals", round(ea, 2))
-
-        st.subheader("Estimated outcome probabilities")
-
-        probability_data = pd.DataFrame({
-            "Outcome": [
-                home_team + " win",
-                "Draw",
-                away_team + " win"
-            ],
-            "Probability (%)": probs * 100
-        })
-
-        st.bar_chart(
-            probability_data.set_index("Outcome")
-        )
-
-        st.dataframe(
-            probability_data.round(2),
-            use_container_width=True
-        )
+        except Exception as e:
+            st.error(f"Could not load fixtures: {e}")
 
 
-
+st.divider()
+st.caption(
+    "EDGEIQ | Experimental historical sports analytics. "
+    "Probabilities are model estimates, not guaranteed forecasts."
+)
 
 
 st.divider()
