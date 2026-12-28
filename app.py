@@ -272,9 +272,9 @@ st.caption(
 )
 
 "EDGEIQ | Experimental historical sports analytics. "
-    "Probabilities are model estimates, not guaranteed forecasts."
+"Probabilities are model estimates, not guaranteed forecasts."
 )
 
-    "EDGEIQ | Experimental historical sports analytics. "
-    "Probabilities are model estimates, not guaranteed forecasts."
+"EDGEIQ | Experimental historical sports analytics. "
+"Probabilities are model estimates, not guaranteed forecasts."
 )
