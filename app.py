@@ -224,7 +224,7 @@ elif page == "Upcoming Fixtures":
             fixtures = pd.read_csv(fixture_url)
             fixtures.columns = fixtures.columns.str.strip()
 
-st.write("Fixture columns:", fixtures.columns.tolist())
+except st.write("Fixture columns:", fixtures.columns.tolist())
 
 
             predictions = []
