@@ -16,8 +16,8 @@ st.caption("Football Intelligence & Statistical Analytics")
 
 st.sidebar.title("Navigation")
 page = st.sidebar.radio(
-    "Choose a section",
-    ["Dashboard", "Team Rankings", "Match Analysis"]
+    "Navigation",
+    ["Dashboard", "Team Rankings", "Match Analysis", "Upcoming Fixtures"]
 )
 
 st.sidebar.divider()
@@ -212,8 +212,69 @@ elif page == "Match Analysis":
             use_container_width=True
         )
 
+elif page == "Upcoming Fixtures":
+
+    st.header("Upcoming Fixtures")
+
+    st.write("Select two teams to analyse a potential fixture.")
+
+    home_team = st.selectbox(
+        "Home Team",
+        teams,
+        key="upcoming_home"
+    )
+
+    away_options = [t for t in teams if t != home_team]
+
+    away_team = st.selectbox(
+        "Away Team",
+        away_options,
+        key="upcoming_away"
+    )
+
+    if st.button("Analyse Fixture"):
+
+        eh, ea, probs = calculate_prediction(home_team, away_team)
+
+        c1, c2 = st.columns(2)
+
+        c1.metric(home_team + " expected goals", round(eh, 2))
+        c2.metric(away_team + " expected goals", round(ea, 2))
+
+        st.subheader("Estimated outcome probabilities")
+
+        probability_data = pd.DataFrame({
+            "Outcome": [
+                home_team + " win",
+                "Draw",
+                away_team + " win"
+            ],
+            "Probability (%)": probs * 100
+        })
+
+        st.bar_chart(
+            probability_data.set_index("Outcome")
+        )
+
+        st.dataframe(
+            probability_data.round(2),
+            use_container_width=True
+        )
+
+
+
+
+
 st.divider()
 st.caption(
+    "EDGEIQ | Experimental historical sports analytics. "
+    "Probabilities are model estimates, not guaranteed forecasts."
+)
+
+    "EDGEIQ | Experimental historical sports analytics. "
+    "Probabilities are model estimates, not guaranteed forecasts."
+)
+
     "EDGEIQ | Experimental historical sports analytics. "
     "Probabilities are model estimates, not guaranteed forecasts."
 )
