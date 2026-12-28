@@ -225,7 +225,8 @@ if st.button("Refresh Fixtures"):
 
         st.success("Fixtures loaded successfully!")
 
-predictions = [except]
+predictions = []
+except
 
 for _, fixture in fixtures.iterrows():
 
